@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 84" width="1040" height="84" role="img" aria-label="Ojavin 3-Minute 4-Wire Kelvin Pulse-Diag Telemetry Waveform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B1719"/>
+      <stop offset="50%" stop-color="#132528"/>
+      <stop offset="100%" stop-color="#0B1719"/>
+    </linearGradient>
+    <linearGradient id="waveGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#20552F" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#BDFF69" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#20552F" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="84" rx="14" fill="url(#bg)"/>
+  <line x1="20" y1="24" x2="1020" y2="24" stroke="#DBE1D2" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="20" y1="42" x2="1020" y2="42" stroke="#DBE1D2" stroke-opacity="0.10" stroke-dasharray="4 6" stroke-width="1"/>
+  <line x1="20" y1="60" x2="1020" y2="60" stroke="#DBE1D2" stroke-opacity="0.08" stroke-width="1"/>
+
+  <text x="24" y="20" fill="#DBE1D2" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="1.4">
+    PULSE-DIAG PRO • 4-WIRE KELVIN DCIR &amp; OCV RELAXATION TELEMETRY (180s)
+  </text>
+  <text x="1016" y="20" text-anchor="end" fill="#BDFF69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">
+    LFP PASS &lt; 48 mΩ  •  ΔT &lt; 5°C  •  21-CHAR BPAN SEALED
+  </text>
+
+  <path id="kelvinPath"
+    d="M 24 44 L 160 44 L 178 44 L 188 64 L 280 64 L 296 48 Q 340 42 400 42 L 540 42 L 552 66 L 640 66 L 656 49 Q 705 42 765 42 L 895 42 L 906 60 L 965 60 L 980 44 L 1016 44"
+    fill="none" stroke="url(#waveGlow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path
+    d="M 24 44 L 160 44 L 178 44 L 188 64 L 280 64 L 296 48 Q 340 42 400 42 L 540 42 L 552 66 L 640 66 L 656 49 Q 705 42 765 42 L 895 42 L 906 60 L 965 60 L 980 44 L 1016 44"
+    fill="none" stroke="#BDFF69" stroke-width="3" stroke-linecap="round" stroke-dasharray="140 900" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" from="1040" to="-140" dur="3.4s" repeatCount="indefinite"/>
+  </path>
+
+  <circle r="4.5" fill="#BDFF69">
+    <animateMotion dur="3.4s" repeatCount="indefinite"
+      path="M 24 44 L 160 44 L 178 44 L 188 64 L 280 64 L 296 48 Q 340 42 400 42 L 540 42 L 552 66 L 640 66 L 656 49 Q 705 42 765 42 L 895 42 L 906 60 L 965 60 L 980 44 L 1016 44"/>
+  </circle>
+</svg>

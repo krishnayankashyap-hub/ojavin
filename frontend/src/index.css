@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Hanken Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overscroll-behavior-y: none;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-nunam {
+    font-family: "Nunito", "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Nunam-exact 3D Z-axis Drop-In Rotating Word Animation */
+@keyframes nunamDropIn {
+  0% {
+    opacity: 0;
+    transform: translateZ(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+
+@keyframes nunamDropOut {
+  0% {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateZ(-100px);
+  }
+}
+
+.nunam-drop-enter {
+  animation: nunamDropIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nunam-drop-exit {
+  animation: nunamDropOut 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Nunam top nav animated underline */
+.nunam-nav-link {
+  position: relative;
+}
+.nunam-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.58, 0.3, 0.005, 1);
+}
+.nunam-nav-link:hover::after,
+.nunam-nav-link-active::after {
+  transform: scaleX(1);
+}
+
+/* Voltpile dual-arrow treadmill hover wipe */
+.voltpile-arrow-track {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.voltpile-arrow-track .arrow-pair {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  width: 200%;
+  transform: translate3d(-50%, 0, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .voltpile-arrow-track .arrow-pair,
+.voltpile-cta:hover .voltpile-arrow-track .arrow-pair {
+  transform: translate3d(0%, 0, 0);
+}
+
+/* Voltpile 4-line Menu pill spread hover */
+.voltpile-menu-btn .menu-bar {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.voltpile-menu-btn:hover .bar-1 {
+  transform: translate3d(0, -3px, 0);
+}
+.voltpile-menu-btn:hover .bar-2 {
+  transform: translate3d(0, -1px, 0);
+}
+.voltpile-menu-btn:hover .bar-3 {
+  transform: translate3d(0, 1px, 0);
+}
+.voltpile-menu-btn:hover .bar-4 {
+  transform: translate3d(0, 3px, 0);
+}
+
+/* Scroll-triggered section & card transitions */
+.reveal-card {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fadeInPanel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 6s ease-in-out infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+.animate-fade-up {
+  animation: fadeInPanel 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-subtle,
+  .animate-marquee-slow,
+  .animate-fade-up,
+  .nunam-drop-enter,
+  .nunam-drop-exit,
+  .reveal-card {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tactile CAD Assembly Scrubber Slider */
+.ojavin-hw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(19, 37, 40, 0.16);
+  outline: none;
+}
+.ojavin-hw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #132528;
+  border: 2px solid #BDFF69;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(19, 37, 40, 0.25);
+  transition: transform 0.15s ease;
+}
+.ojavin-hw-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.ojavin-hw-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #132528;
+  border: 2px solid #BDFF69;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(19, 37, 40, 0.25);
+}
+
+/* Clean minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(19, 37, 40, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(19, 37, 40, 0.35);
+}
