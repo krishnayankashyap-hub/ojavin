@@ -223,13 +223,13 @@
 /* Neat unbroken hand-drawn human gel-pen underline across wrapped quote lines */
 .ojavin-quote-mark {
   display: inline;
-  padding-bottom: 5px;
+  padding-bottom: 7px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 8' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M0 4.5 C 58 2.2, 122 6.8, 184 3.8 C 206 2.8, 224 5.4, 240 4.5' stroke='%2320552F' stroke-width='2' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8' fill='none'%3E%3Cpath d='M0 5.4 Q 45 3.6 90 5.4 T 180 5.4' stroke='%2320552F' stroke-width='1.9' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
-  background-size: 240px 8px;
+  background-size: 180px 8px;
 }
 
 /* Clean minimal scrollbar */
