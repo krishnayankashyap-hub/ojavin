@@ -220,13 +220,13 @@
   box-shadow: 0 2px 8px rgba(19, 37, 40, 0.25);
 }
 
-/* Neat unbroken hand-drawn human gel-pen underline across wrapped quote lines */
+/* Neat unbroken cute red hand-drawn underline across wrapped quote lines */
 .ojavin-quote-mark {
   display: inline;
   padding-bottom: 7px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8' fill='none'%3E%3Cpath d='M0 5.4 Q 45 3.6 90 5.4 T 180 5.4' stroke='%2320552F' stroke-width='1.9' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8' fill='none'%3E%3Cpath d='M0 5.4 Q 45 3.6 90 5.4 T 180 5.4' stroke='%23DC2626' stroke-width='2.1' stroke-linecap='round' opacity='0.95'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: 0 100%;
   background-size: 180px 8px;

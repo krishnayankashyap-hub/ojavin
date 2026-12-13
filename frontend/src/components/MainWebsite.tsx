@@ -704,7 +704,7 @@ export function MainWebsite({ stats, adminAuthenticated, onLaunchPortal }: MainW
               Every retired 2W &amp; 3W lithium battery retains 70–80% health. Ojavin certifies it in 3 minutes and
               delivers silent ₹30/day electricity to roadside micro-enterprises.
             </p>
-            <blockquote className="border-l-2 border-[#20552F]/60 pl-4 py-0.5">
+            <blockquote className="border-l-2 border-red-500/75 pl-4 py-0.5">
               <p className="font-nunam text-xs sm:text-[17px] italic font-medium leading-[1.95] text-[#132528]/90">
                 <span className="ojavin-quote-mark">
                   &ldquo;Jis EV battery ko duniya &lsquo;dead kachra&rsquo; samajh ke phenk deti hai &mdash; Ojavin usi ko
