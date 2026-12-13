@@ -704,10 +704,14 @@ export function MainWebsite({ stats, adminAuthenticated, onLaunchPortal }: MainW
               Every retired 2W &amp; 3W lithium battery retains 70–80% health. Ojavin certifies it in 3 minutes and
               delivers silent ₹30/day electricity to roadside micro-enterprises.
             </p>
-            <blockquote className="border-l-2 border-[#20552F] pl-3.5 text-xs sm:text-base italic text-[#132528]/85">
-              &ldquo;Jis EV battery ko duniya ‘dead kachra’ samajh ke phenk deti hai — Ojavin usi ko 3 minute mein test
-              aur certify karke, ek street vendor ke liye ₹30/day ki clean roshni aur rozgaar mein badal deta
-              hai.&rdquo;
+            <blockquote className="rounded-2xl bg-[#F4F9EC] border border-[#20552F]/20 border-l-4 border-l-[#20552F] px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_8px_24px_rgba(32,85,47,0.08)]">
+              <p className="text-xs sm:text-[17px] font-semibold leading-relaxed text-[#132528]">
+                <span className="ojavin-quote-mark">
+                  &ldquo;Jis EV battery ko duniya &lsquo;dead kachra&rsquo; samajh ke phenk deti hai &mdash; Ojavin usi ko
+                  3 minute mein test aur certify karke, ek street vendor ke liye ₹30/day ki clean roshni aur rozgaar
+                  mein badal deta hai.&rdquo;
+                </span>
+              </p>
             </blockquote>
             <div className="pt-1">
               <button
@@ -727,8 +731,8 @@ export function MainWebsite({ stats, adminAuthenticated, onLaunchPortal }: MainW
                 style={{ transitionDelay: `${idx * 80}ms` }}
                 className="reveal-card rounded-[16px] sm:rounded-[20px] bg-white p-3.5 sm:p-6 border border-slate-100 shadow-[0_12px_36px_rgba(19,37,40,0.07)] hover:-translate-y-1 transition-all"
               >
-                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#EFF1E8] text-[#20552F] flex items-center justify-center mb-2.5 sm:mb-4">
-                  <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-red-50 border border-red-200/80 text-red-600 flex items-center justify-center mb-2.5 sm:mb-4">
+                  <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.75]" />
                 </div>
                 <h3 className="font-nunam text-sm sm:text-lg font-bold text-black leading-snug">{pill.title}</h3>
                 <p className="font-nunam text-[11px] sm:text-sm text-[#878787] mt-1 sm:mt-1.5 leading-snug sm:leading-relaxed">
