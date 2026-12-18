@@ -50,12 +50,65 @@ export function PaygoModule({
   const [hours, setHours] = useState(24);
   const [processing, setProcessing] = useState(false);
   const [lastPayment, setLastPayment] = useState<PaygoPaymentResult | null>(null);
+  const [bleStatus, setBleStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   // Interactive street-cart load toggles for the hardware digital twin
   const [loadBulbs, setLoadBulbs] = useState(true);
   const [loadFan, setLoadFan] = useState(true);
   const [loadSoundbox, setLoadSoundbox] = useState(true);
+
+  const webBleSupported = typeof navigator !== "undefined" && "bluetooth" in navigator;
+
+  const pushFrameViaBluetooth = async (hexFrame: string | null | undefined) => {
+    if (!hexFrame) return;
+    setBleStatus("Scanning for OJAVIN-BOX-01 via BLE 5.0...");
+    setError(null);
+    try {
+      const bleApi = (
+        navigator as unknown as {
+          bluetooth?: {
+            requestDevice: (opts: {
+              filters: Array<{ services?: string[]; namePrefix?: string }>;
+              optionalServices?: string[];
+            }) => Promise<{
+              gatt?: {
+                connect: () => Promise<{
+                  getPrimaryService: (uuid: string) => Promise<{
+                    getCharacteristic: (uuid: string) => Promise<{
+                      writeValue: (data: BufferSource) => Promise<void>;
+                    }>;
+                  }>;
+                }>;
+              };
+            }>;
+          };
+        }
+      ).bluetooth;
+      if (!bleApi) {
+        setError("Web Bluetooth requires Chrome/Edge on desktop or Android.");
+        setBleStatus(null);
+        return;
+      }
+
+      const serviceUuid = "00004f4a-0000-1000-8000-00805f9b34fb";
+      const charUuid = "00004f4b-0000-1000-8000-00805f9b34fb";
+      const device = await bleApi.requestDevice({
+        filters: [{ services: [serviceUuid] }, { namePrefix: "OJAVIN" }],
+        optionalServices: [serviceUuid],
+      });
+      const server = await device.gatt?.connect();
+      const service = await server?.getPrimaryService(serviceUuid);
+      const characteristic = await service?.getCharacteristic(charUuid);
+      const cleanHex = hexFrame.replace(/\s+/g, "");
+      const bytes = new Uint8Array(cleanHex.match(/.{1,2}/g)?.map((b) => parseInt(b, 16)) ?? []);
+      await characteristic?.writeValue(bytes);
+      setBleStatus(`BLE frame (${bytes.length}B) delivered to Unit A Smart-Lock!`);
+    } catch (err) {
+      setBleStatus(null);
+      setError(err instanceof Error ? err.message : "BLE transmission cancelled or failed");
+    }
+  };
 
   useEffect(() => {
     if (activePack?.assigned_vendor) {
@@ -241,6 +294,19 @@ export function PaygoModule({
                   </p>
                 </div>
               </div>
+              {webBleSupported && (
+                <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => pushFrameViaBluetooth(lastPayment?.ble_frame_hex ?? activePack.ble_frame_hex)}
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0B231A] hover:bg-[#13392A] text-[#BDFF69] transition cursor-pointer"
+                  >
+                    <Bluetooth className="w-3.5 h-3.5" />
+                    Send BLE Frame to Hardware Box
+                  </button>
+                  {bleStatus && <span className="text-[11px] font-semibold text-emerald-800">{bleStatus}</span>}
+                </div>
+              )}
             </div>
           )}
         </div>

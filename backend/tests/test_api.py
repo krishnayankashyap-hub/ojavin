@@ -150,3 +150,23 @@ def test_vercel_rewrite_middleware_restores_paths(tmp_path: Path) -> None:
         assert "text/html" in tc.get("/workshop").headers.get("content-type", "")
         assert tc.get("/art/hero-raw-street.jpg").status_code == 200
     os.environ.pop("OJAVIN_DB_PATH", None)
+
+
+def test_single_cell_32700_and_measured_curve(client: TestClient) -> None:
+    presets = client.get("/api/diagnostics/presets").json()
+    assert "bench_32700_lfp" in presets
+
+    payload = presets["bench_32700_lfp"]["payload"]
+    payload["measured_curve"] = [
+        {"sec": 0.0, "phase": "OCV_REST", "voltage_v": 3.321, "current_a": 0.0, "temp_c": 29.0},
+        {"sec": 5.0, "phase": "DCIR_PULSE", "voltage_v": 3.303, "current_a": 1.28, "temp_c": 29.2},
+        {"sec": 12.0, "phase": "RELAXATION", "voltage_v": 3.318, "current_a": 0.0, "temp_c": 29.3},
+    ]
+
+    res = client.post("/api/diagnostics/run", json=payload)
+    assert res.status_code == 200
+    diag = res.json()["diagnostic"]
+    assert diag["passed"] is True
+    assert diag["safety_grade"] == "GRADE_A"
+    assert len(diag["curve"]) == 3
+    assert diag["curve"][1]["voltage_v"] == 3.303

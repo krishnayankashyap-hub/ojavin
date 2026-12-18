@@ -132,6 +132,7 @@ export interface DiagnosticRequestPayload {
   relaxation_recovery_v: number;
   temp_start_c: number;
   temp_end_c: number;
+  measured_curve?: PulseSample[];
 }
 
 export interface DiagnosticPreset {

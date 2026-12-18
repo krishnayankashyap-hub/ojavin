@@ -15,37 +15,39 @@ Chemistry = Literal["LFP", "NMC"]
 SafetyGrade = Literal["GRADE_A", "GRADE_B", "QUARANTINED"]
 
 
+class PulseSample(BaseModel):
+    """Single time-series point on the stepped Kelvin pulse curve."""
+
+    sec: float
+    phase: Literal["OCV_REST", "DCIR_PULSE", "RELAXATION"]
+    voltage_v: float
+    current_a: float
+    temp_c: float
+
+
 class DiagnosticRequest(BaseModel):
-    """Input telemetry captured from ESP32-S3 + 16-bit ADS1115 + 4-wire Kelvin tester."""
+    """Input telemetry captured from ESP32-S3/C3 + 16-bit ADS1115 + 4-wire Kelvin tester."""
 
     source_vehicle: str = Field(..., min_length=2, max_length=80)
     workshop_id: str = Field(default="WS-GHY-01")
     workshop_name: str = Field(default="Kamakhya EV RePower Works, Guwahati")
     hub_id: str = Field(default="HUB-FANCY-01")
     chemistry: Chemistry = "LFP"
-    series_cells: int = Field(default=8, ge=4, le=16)
-    nominal_capacity_kwh: float = Field(default=1.2, gt=0.2, le=10.0)
+    series_cells: int = Field(default=8, ge=1, le=24)
+    nominal_capacity_kwh: float = Field(default=1.2, gt=0.005, le=20.0)
     physical_swelling: bool = False
     thermal_leak: bool = False
-    resting_ocv_v: float = Field(default=26.4, gt=10.0, le=80.0)
+    resting_ocv_v: float = Field(default=26.4, gt=1.8, le=90.0)
     cell_voltages_v: list[float] = Field(
-        default_factory=lambda: [3.30, 3.31, 3.29, 3.30, 3.31, 3.29, 3.30, 3.30]
+        default_factory=lambda: [3.30, 3.31, 3.29, 3.30, 3.31, 3.29, 3.30, 3.30],
+        min_length=1,
     )
-    pulse_current_a: float = Field(default=10.0, gt=0.5, le=50.0)
-    pulse_drop_v: float = Field(default=0.18, gt=0.01, le=5.0)
-    relaxation_recovery_v: float = Field(default=0.15, ge=0.0, le=5.0)
+    pulse_current_a: float = Field(default=10.0, gt=0.1, le=60.0)
+    pulse_drop_v: float = Field(default=0.18, gt=0.001, le=10.0)
+    relaxation_recovery_v: float = Field(default=0.15, ge=0.0, le=10.0)
     temp_start_c: float = Field(default=29.5, ge=10.0, le=60.0)
     temp_end_c: float = Field(default=31.2, ge=10.0, le=90.0)
-
-
-class PulseSample(BaseModel):
-    """Single time-series point on the 3-minute stepped pulse curve."""
-
-    sec: int
-    phase: Literal["OCV_REST", "DCIR_PULSE", "RELAXATION"]
-    voltage_v: float
-    current_a: float
-    temp_c: float
+    measured_curve: list[PulseSample] | None = None
 
 
 class DiagnosticResult(BaseModel):
@@ -191,6 +193,12 @@ def run_pulse_diagnostic(req: DiagnosticRequest, next_seq: int | None = None) ->
     payload = f"{bpan_id}|{req.chemistry}|{soh_percent}|{dcir_mohm}|{cell_imbalance_mv}|{tested_at}"
     sha256_hash = hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
+    curve = (
+        req.measured_curve
+        if req.measured_curve and len(req.measured_curve) >= 3
+        else _build_pulse_curve(req, thermal_rise_c)
+    )
+
     return DiagnosticResult(
         bpan_id=bpan_id,
         passed=passed,
@@ -205,7 +213,7 @@ def run_pulse_diagnostic(req: DiagnosticRequest, next_seq: int | None = None) ->
         rejection_reasons=rejection_reasons,
         sha256_hash=sha256_hash,
         tested_at=tested_at,
-        curve=_build_pulse_curve(req, thermal_rise_c),
+        curve=curve,
     )
 
 
@@ -274,6 +282,28 @@ DIAGNOSTIC_PRESETS: dict[str, dict] = {
             relaxation_recovery_v=0.25,
             temp_start_c=30.0,
             temp_end_c=38.2,
+        ).model_dump(),
+    },
+    "bench_32700_lfp": {
+        "name": "Hardware Bench: 32700 LFP Cell (3.2V 6Ah)",
+        "description": "Single-cell Unit B (ESP32-C3 + ADS1115 + 2.5Ω load bank) prototype benchmark profile.",
+        "payload": DiagnosticRequest(
+            source_vehicle="32700 LFP Bench Cell (#LFP-1S-01)",
+            workshop_id="WS-GHY-01",
+            workshop_name="Kamakhya EV RePower Works, Guwahati",
+            hub_id="HUB-FANCY-01",
+            chemistry="LFP",
+            series_cells=1,
+            nominal_capacity_kwh=0.0192,
+            physical_swelling=False,
+            thermal_leak=False,
+            resting_ocv_v=3.32,
+            cell_voltages_v=[3.32],
+            pulse_current_a=1.28,
+            pulse_drop_v=0.018,
+            relaxation_recovery_v=0.015,
+            temp_start_c=29.0,
+            temp_end_c=29.3,
         ).model_dump(),
     },
 }
